@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marco de Referencia en la Investigación</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        header p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h2 {
+            margin-top: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+        ul {
+            margin-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        blockquote {
+            margin: 1.5rem 0;
+            padding: 1rem 1.5rem;
+            background-color: #f0f2f5;
+            border-left: 4px solid #2c3e50;
+            font-style: italic;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+            .hero {
+            position: relative;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .hero img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            filter: brightness(70%);
+        }
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.45);
+            padding: 2rem 2.5rem;
+            border-radius: 10px;
+        }
+        .hero-text h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .hero-text p {
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+        .image-block {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .image-block img {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .image-block img:hover {
+            transform: scale(1.03);
+        }
+        .image-block p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 0.5rem;
+        }
+            .team-section {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        .team-image img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin: 1.5rem auto;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .team-card {
+            background-color: #f0f2f5;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+            .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        .dynamic-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .dynamic-table thead {
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+        .dynamic-table th,
+        .dynamic-table td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .dynamic-table th {
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+        .dynamic-table tbody tr:hover {
+            background-color: #f0f2f5;
+        }
+        .dynamic-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .example-text {
+            margin-top: 1.5rem;
+            background-color: #f4f6f8;
+            padding: 1rem 1.25rem;
+            border-left: 4px solid #2c3e50;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .main-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #2c3e50;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .main-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .main-nav a:hover {
+            color: #f1c40f;
+        }
+</style>
+</head>
+<body>
+<nav class="main-nav">
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#introduccion">Introducción</a></li>
+        <li><a href="#marcos">Tipos de marcos</a></li>
+        <li><a href="#diferencias">Diferencias</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+    </ul>
+</nav>
+
+<header id="inicio">
+    <h1>Marco de Referencia en la Investigación</h1>
+    <p>Fundamentos, tipos y orientaciones prácticas</p>
+</header>
+
+<main>
+    <section class="hero" id="introduccion">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Investigación académica">
+        <div class="hero-text">
+            <h2>Comprender el marco de referencia</h2>
+            <p>Una guía visual y conceptual para fortalecer la investigación científica.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Introducción</h2>
+        <p>
+            El marco de referencia constituye una de las fases centrales de toda investigación. Su propósito es situar el estudio dentro de un cuerpo de conocimiento existente, clarificar conceptos y orientar la formulación del problema y los objetivos. Para ello, se integran distintos componentes: marco teórico, conceptual, referencial y contextual. En este blog se exploran sus definiciones, diferencias, características principales y orientaciones prácticas para su elaboración, basadas en literatura clásica y contemporánea en metodología de la investigación.
+        </p>
+    </section>
+
+    <section id="marcos">
+        <h2>Marco teórico</h2>
+        <div class="image-block">
+            <img src="imagenmt.jpg" alt="Marco teórico">
+            <p>Análisis y discusión de teorías que sustentan la investigación.</p>
+        </div>
+        <p>
+            El marco teórico constituye una etapa y un producto. Como etapa, implica un proceso de inmersión en el conocimiento existente y disponible, vinculado de manera directa con el planteamiento del problema, incluidos los objetivos, las preguntas, la justificación, la viabilidad y la evaluación de las deficiencias del conocimiento disponible sobre el fenómeno estudiado. Como producto, formó parte de un resultado de mayor alcance: el reporte o informe de investigación (Yedigis y Weinbach, 2005).
+        </p>
+        <p>
+            Una vez formulado el problema de investigación, el paso siguiente dentro de la ruta cuantitativa correspondió a la sustentación teórica del estudio, proceso denominado elaboración del marco teórico. Este proceso comprendió el análisis y la exposición organizada de teorías, investigaciones previas y antecedentes considerados pertinentes para contextualizar y orientar el estudio. Convino precisar que el concepto de marco teórico no equivalió al de teoría; en consecuencia, no todos los estudios que incorporaron un marco teórico se fundamentaron en una teoría específica.
+        </p>
+        <p>
+            Es la estructura conceptual derivada del análisis, síntesis y discusión de teorías y antecedentes investigativos relevantes al problema de estudio. Su función es fundamentar la investigación y explicar las relaciones entre las variables (Hernández & Mendoza, 2018).
+        </p>
+        <blockquote>
+            “El marco teórico constituye una guía que orienta las decisiones del investigador, permitiendo comprender el fenómeno estudiado y formular hipótesis fundamentadas” (Daros, 2002, p. 80).
+        </blockquote>
+    </section>
+
+    <section>
+        <h2>Marco conceptual</h2>
+        <div class="image-block">
+            <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1000&q=80" alt="Conceptos clave">
+            <p>Definición precisa de los conceptos esenciales del estudio.</p>
+        </div>
+        <p>
+            Es el conjunto de conceptos clave utilizados en el estudio, acompañados de sus definiciones operacionales y teóricas. Precisa el significado que el investigador asigna a los términos.
+        </p>
+    </section>
+
+    <section>
+        <h2>Marco referencial</h2>
+        <div class="image-block">
+            <img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1000&q=80" alt="Estado del arte">
+            <p>Investigaciones previas y antecedentes relevantes.</p>
+        </div>
+        <p>
+            Es el apartado donde se ubica la investigación dentro del estado del arte, presentando trabajos previos, modelos de referencia, investigaciones relacionadas y antecedentes empíricos (Gallegos, 2018).
+        </p>
+    </section>
+
+    <section>
+        <h2>Marco contextual</h2>
+        <div class="image-block">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Contexto de investigación">
+            <p>Entorno social, institucional y geográfico del fenómeno.</p>
+        </div>
+        <p>
+            Describe el entorno o contexto en que ocurre el fenómeno estudiado: condiciones geográficas, temporales, socioculturales, institucionales y normativas.
+        </p>
+    </section>
+
+    <section>
+        <h2>Características principales</h2>
+        <h3>Marco teórico</h3>
+        <ul>
+            <li>Integra teorías, modelos y postulados.</li>
+            <li>Se construye a partir de revisión sistemática de literatura.</li>
+            <li>Explica relaciones entre variables.</li>
+            <li>Permite formular hipótesis en investigaciones cuantitativas (Hernández & Mendoza, 2018).</li>
+        </ul>
+
+        <h3>Marco conceptual</h3>
+        <ul>
+            <li>Define términos esenciales.</li>
+            <li>Aclara cómo entiende el investigador cada concepto.</li>
+            <li>Evita ambigüedades en la interpretación.</li>
+            <li>Puede incluir mapas conceptuales.</li>
+        </ul>
+
+        <h3>Marco referencial</h3>
+        <ul>
+            <li>Presenta antecedentes relevantes y recientes.</li>
+            <li>Permite identificar brechas de investigación.</li>
+            <li>Responde a qué se ha investigado, cómo y con qué resultados.</li>
+        </ul>
+
+        <h3>Marco contextual</h3>
+        <ul>
+            <li>Describe el lugar, tiempo y condiciones del fenómeno.</li>
+            <li>Permite caracterizar la población o institución estudiada.</li>
+            <li>Justifica la pertinencia del estudio en un contexto específico.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2 id="diferencias">Diferencias entre marco referencial, marco teórico, marco conceptual y marco contextual</h2>
+        <div class="image-block">
+            <img src="imagen2.jpg" alt="Comparación de marcos de investigación">
+            <p>Comparación visual de los distintos marcos que integran el marco de referencia.</p>
+        </div>
+        <div class="table-container">
+            <table class="dynamic-table">
+                <thead>
+                    <tr>
+                        <th>Tipo de marco</th>
+                        <th>Función principal</th>
+                        <th>Contenido</th>
+                        <th>Enfoque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Marco referencial</td>
+                        <td>Integrar los fundamentos del estudio</td>
+                        <td>Teorías, conceptos y contexto</td>
+                        <td>Integral</td>
+                    </tr>
+                    <tr>
+                        <td>Marco teórico</td>
+                        <td>Explicar el fenómeno</td>
+                        <td>Teorías y modelos</td>
+                        <td>Analítico</td>
+                    </tr>
+                    <tr>
+                        <td>Marco conceptual</td>
+                        <td>Precisar el significado de los términos</td>
+                        <td>Definiciones clave</td>
+                        <td>Conceptual</td>
+                    </tr>
+                    <tr>
+                        <td>Marco contextual</td>
+                        <td>Ubicar el estudio en una realidad concreta</td>
+                        <td>Entorno social y temporal</td>
+                        <td>Situacional</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="example-text"><strong>Ejemplo:</strong> En un estudio sobre toma de decisiones en estudiantes universitarios, el marco teórico abordaría teorías cognitivas y motivacionales, el marco conceptual definiría términos como <em>“toma de decisiones”</em> y <em>“carga cognitiva”</em>, mientras que el marco contextual describiría la institución educativa y el periodo académico en el que se realiza la investigación.</p>
+    </section>
+
+    <section>
+        <h2>Estrategias para construir el marco teórico</h2>
+        <p>
+            La construcción del marco teórico requiere una búsqueda bibliográfica amplia y sistemática en bases de datos académicas reconocidas, como Scopus, Web of Science y SciELO. Este proceso permite identificar literatura científica pertinente y confiable, preferiblemente publicada durante los últimos diez años.
+        </p>
+        <p>
+            Posteriormente, la literatura se organiza por temas, subtemas, teorías y hallazgos empíricos. La lectura se realiza de manera crítica, orientada a la identificación de vacíos o brechas investigativas, tal como lo señala Gallegos (2018).
+        </p>
+        <p>
+            Asimismo, resulta necesario establecer relaciones claras entre la teoría y el problema investigado, comparando los planteamientos de distintos autores. Este ejercicio favorece la construcción de un hilo argumentativo coherente.
+        </p>
+        <p>
+            Para optimizar la organización de la información, se recurre al uso de gestores bibliográficos, como Zotero y Mendeley, y al apoyo de mapas conceptuales. Finalmente, se garantiza que la teoría seleccionada oriente de manera lógica el planteamiento de hipótesis, en concordancia con Hernández y Mendoza (2018).
+        </p>
+    </section>
+
+    <section>
+        <h2>Errores frecuentes al construir el marco referencial</h2>
+        <ul>
+            <li>Incluir antecedentes no relacionados con el problema.</li>
+            <li>Usar fuentes no científicas, como blogs o páginas sin arbitraje.</li>
+            <li>Presentar una lista de resúmenes sin análisis crítico.</li>
+            <li>Utilizar bibliografía desactualizada.</li>
+            <li>No identificar limitaciones de los estudios previos.</li>
+            <li>Reducir el apartado a antecedentes históricos.</li>
+            <li>No diferenciar claramente estado del arte, marco teórico y marco conceptual.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Sugerencias para el investigador</h2>
+        <p>
+            La construcción del marco de referencia exige rigor metodológico, coherencia conceptual y un análisis crítico de la literatura. Se recomienda mantener una relación directa entre el problema de investigación, los objetivos y los marcos desarrollados, garantizando claridad conceptual y solidez teórica en todo el proceso investigativo.
+        </p>
+    </section>
+
+    <section>
+        <h2>El marco de referencia en la investigación científica</h2>
+        <h3>Introducción</h3>
+        <p>
+            El marco de referencia es un componente esencial en cualquier proceso investigativo, ya que permite sustentar el estudio desde bases conceptuales, teóricas y contextuales sólidas. Su adecuada construcción garantiza coherencia entre el problema de investigación, los objetivos y la metodología. En este blog se presenta un análisis integral del marco referencial, el marco teórico, el marco conceptual y el marco contextual, apoyado en autores contemporáneos y literatura académica reconocida, con el fin de orientar a los investigadores en su correcta elaboración.
+        </p>
+
+        <h3>1. Definiciones</h3>
+        <h4>Marco de referencia</h4>
+        <p>
+            El marco de referencia se entiende como el sistema organizado de antecedentes, teorías, conceptos y condiciones contextuales que sirven de soporte para el desarrollo de una investigación. Su función principal es ubicar el problema de estudio dentro de un campo científico específico y proporcionar los fundamentos necesarios para su análisis (Sautu et al., 2014).
+        </p>
+        <h4>Marco teórico</h4>
+        <p>
+            El marco teórico es el conjunto estructurado de teorías, enfoques y modelos explicativos que permiten interpretar el fenómeno de estudio. Este marco orienta la formulación de hipótesis, variables o categorías de análisis y da sustento científico a la investigación (Creswell & Creswell, 2018).
+        </p>
+        <h4>Marco conceptual</h4>
+        <p>
+            El marco conceptual hace referencia a la delimitación y definición precisa de los conceptos centrales que serán utilizados en la investigación. Su propósito es clarificar el significado de los términos clave y asegurar una comprensión unificada del objeto de estudio (Maxwell, 2012).
+        </p>
+        <h4>Marco contextual</h4>
+        <p>
+            El marco contextual describe las condiciones sociales, culturales, institucionales, espaciales y temporales en las que se desarrolla la investigación. Permite comprender el entorno en el que ocurre el fenómeno y las variables externas que pueden influir en él (Flick, 2015).
+        </p>
+
+        <h3>2. Características</h3>
+        <h4>Marco de referencia</h4>
+        <ul>
+            <li>Integra elementos teóricos, conceptuales y contextuales.</li>
+            <li>Sustenta el problema de investigación de manera científica.</li>
+            <li>Orienta la elección del diseño metodológico.</li>
+            <li>Guarda coherencia con los objetivos del estudio.</li>
+        </ul>
+        <h4>Marco teórico</h4>
+        <ul>
+            <li>Se apoya en literatura científica y actualizada.</li>
+            <li>Presenta teorías y modelos relevantes al problema.</li>
+            <li>Permite explicar y comprender el fenómeno investigado.</li>
+            <li>Sirve de base para la interpretación de resultados.</li>
+        </ul>
+        <h4>Marco conceptual</h4>
+        <ul>
+            <li>Define conceptos clave de forma clara y precisa.</li>
+            <li>Evita ambigüedades en el uso de términos.</li>
+            <li>Facilita la operacionalización de variables o categorías.</li>
+        </ul>
+        <h4>Marco contextual</h4>
+        <ul>
+            <li>Describe el entorno real del estudio.</li>
+            <li>Delimita el alcance geográfico y temporal.</li>
+            <li>Permite interpretar los resultados dentro de una realidad específica.</li>
+        </ul>
+
+        <h3>3. Diferencias entre los marcos</h3>
+        <p>
+            Ejemplo: En un estudio sobre toma de decisiones en estudiantes universitarios, el marco teórico abordaría teorías cognitivas y motivacionales, el marco conceptual definiría términos como “toma de decisiones” y “carga cognitiva”, mientras que el marco contextual describiría la institución educativa y el periodo académico en el que se realiza la investigación.
+        </p>
+
+        <h3>4. Estrategias para construir el marco teórico</h3>
+        <ul>
+            <li>Realizar una revisión sistemática de la literatura científica.</li>
+            <li>Seleccionar autores y teorías directamente relacionadas con el problema.</li>
+            <li>Organizar la información de lo general a lo particular.</li>
+            <li>Comparar enfoques teóricos y evidenciar convergencias y divergencias.</li>
+            <li>Relacionar explícitamente la teoría con los objetivos de investigación (Creswell & Creswell, 2018).</li>
+        </ul>
+
+        <h3>5. Errores frecuentes</h3>
+        <ul>
+            <li>Incluir teorías que no guardan relación con el problema de investigación.</li>
+            <li>Utilizar fuentes desactualizadas o no académicas.</li>
+            <li>Limitarse a resumir autores sin análisis crítico.</li>
+            <li>Confundir el marco teórico con el conceptual.</li>
+            <li>No establecer coherencia entre el marco de referencia y la metodología.</li>
+        </ul>
+
+        <h3>6. Recomendaciones finales</h3>
+        <ul>
+            <li>Definir claramente el problema y los objetivos antes de construir el marco.</li>
+            <li>Utilizar bases de datos académicas reconocidas.</li>
+            <li>Mantener una redacción clara, coherente y con lenguaje científico.</li>
+            <li>Revisar la pertinencia del marco durante todo el proceso investigativo.</li>
+            <li>Integrar el marco de referencia como eje articulador de la investigación.</li>
+        </ul>
+    </section>
+</main>
+
+<section class="team-section" id="equipo">
+        <h2>Equipo de trabajo</h2>
+        <div class="team-image">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80" alt="Equipo de trabajo académico">
+        </div>
+        <div class="team-grid">
+            <div class="team-card">Alanis Valeria Córdoba Rosero</div>
+            <div class="team-card">Angelly Paola Acevedo Duque</div>
+            <div class="team-card">Angie Lorena Guio Sanabria</div>
+            <div class="team-card">Leidi Jhoana Castro Buitrago</div>
+            <div class="team-card">Deyssi Camila García Sicacha</div>
+            <div class="team-card">Ginna Marcela Hernández Sánchez</div>
+        </div>
+    </section>
+
+<footer>
+    <p>Blog académico sobre metodología de la investigación</p>
+</footer>
+
+</body>
+</html>
+
+</html>
